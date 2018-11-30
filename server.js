@@ -9,7 +9,6 @@ app.use((req, res, next) => {
 });
 
 app.get("/", (req, res) => {
-  res.set('Cache-Control', 'no-cache');
   res.sendFile(__dirname + '/public/index.html');
 });
 
