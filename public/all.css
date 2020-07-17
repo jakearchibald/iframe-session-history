@@ -1,9 +1,10 @@
 iframe {
   height: 33px;
+  width: 150px;
 }
 .buttons {
   display: grid;
-  grid-template-columns: repeat( 5, 1fr );
+  grid-auto-columns: 1fr;
   grid-auto-rows: max-content;
   grid-auto-flow: dense;
   gap: 20px;

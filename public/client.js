@@ -50,4 +50,22 @@ addButtons(iframeActions('iframe-1'), 1);
 addButtons(iframeActions('iframe-2'), 2);
 addButtons(iframeActions(addedBeforeLoadClass), 3);
 addButtons(iframeActions('iframe-4'), 4);
-addButtons(iframeActions('iframe-5'), 5);
+//addButtons(iframeActions('iframe-5'), 5);
+addButtons({
+  'Set suppress-first-iframe cookie'() {
+    document.cookie = 'suppressFirstIframe=1';
+  },
+  'Unset suppress-first-iframe cookie'() {
+    document.cookie = 'suppressFirstIframe=';
+  },
+  'Set name-iframes cookie'() {
+    document.cookie = 'nameIframes=1';
+  },
+  'Unset name-iframes cookie'() {
+    document.cookie = 'nameIframes=';
+  },
+  'Clear cookies'() {
+    document.cookie = 'nameIframes=';
+    document.cookie = 'suppressFirstIframe=';
+  }
+}, 5);
