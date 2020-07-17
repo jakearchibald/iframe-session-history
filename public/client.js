@@ -1,11 +1,14 @@
-const cookies = new URLSearchParams(document.cookie);
+const cookies = document.cookie ? Object.fromEntries(document.cookie.split(/; */).map(c => {
+  const [ key, ...v ] = c.split('=');
+  return [ key, decodeURIComponent(v.join('=')) ];
+})) : {};
 const iframes = document.querySelector('.iframes');
 const iframe = document.createElement('iframe');
 const addedBeforeLoadClass = 'iframe-3';
 iframe.className = 'iframe-3';
 iframe.src = `page.html?${addedBeforeLoadClass}-start`;
-if (cookies.get('nameIframes')) {
-  iframes.name = 'iframe-3';
+if (cookies.nameIframes) {
+  iframe.name = 'iframe-3';
 }
 iframes.append(iframe);
 
@@ -21,8 +24,8 @@ function iframeActions(className) {
       const iframe = document.createElement('iframe');
       iframe.className = className;
       iframe.src = `page.html?${className}-start`;
-      if (cookies.get('nameIframes')) {
-        iframes.name = className;
+      if (cookies.nameIframes) {
+        iframe.name = className;
       }
       iframes.append(iframe);
     },
