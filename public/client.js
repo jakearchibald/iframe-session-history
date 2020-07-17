@@ -12,6 +12,8 @@ if (cookies.nameIframes) {
 }
 iframes.append(iframe);
 
+document.querySelector('.random-client').append(Math.random().toString() + '.');
+
 function iframeActions(className) {
   const existingIframe = document.querySelector(`.${className}`);
 
