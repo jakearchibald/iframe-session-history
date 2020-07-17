@@ -1,0 +1,14 @@
+iframe {
+  height: 33px;
+}
+.buttons {
+  display: grid;
+  grid-template-columns: repeat( 5, 1fr );
+  grid-auto-rows: max-content;
+  grid-auto-flow: dense;
+  gap: 20px;
+}
+button {
+  font-size: 15px;
+  padding: 9px;
+}

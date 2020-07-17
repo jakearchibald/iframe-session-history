@@ -1,7 +1,26 @@
 const express = require('express');
+const cookieParser = require('cookie-parser');
 const app = express();
 
-app.use(express.static('public'));
+app.use(cookieParser());
+
+const renderIndexPage = ({ suppressFirstIframe } = {}) => `<!DOCTYPE html>
+<html>
+  <head>
+    <title>Demo</title>
+    <meta name="viewport" content="width=device-width, minimum-scale=1">
+    <link rel="stylesheet" href="/all.css">
+  </head>
+  <body>
+    <div class="iframes">
+      ${suppressFirstIframe ? '' : `<iframe class="iframe-1" src="page.html?iframe-1-start"></iframe>`}
+      <iframe class="iframe-2" src="page.html?iframe-2-start"></iframe>  
+    </div>
+    <p><a href="page.html?one">Navigate to same origin page</a> - <a href="https://example.com/">Navigate to cross origin page</a></p>
+    <div class="buttons"></div>
+  </body>
+</html>
+`;
 
 app.use((req, res, next) => {
   res.set('Cache-Control', 'no-cache');
@@ -9,8 +28,10 @@ app.use((req, res, next) => {
 });
 
 app.get("/", (req, res) => {
-  res.sendFile(__dirname + '/public/index.html');
+  res.send(renderIndexPage({ suppressFirstIframe: !!req.cookies.suppressFirstIframe }));
 });
+
+app.use(express.static('public'));
 
 // listen for requests :)
 const listener = app.listen(process.env.PORT, () => {
