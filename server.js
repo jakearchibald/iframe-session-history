@@ -20,6 +20,7 @@ const renderIndexPage = ({
       <iframe ${nameIframes ? `name="iframe-2"` : ''} class="iframe-2" src="page.html?iframe-2-start"></iframe>  
     </div>
     <p><a href="page.html?one">Navigate to same origin page</a> - <a href="https://example.com/">Navigate to cross origin page</a></p>
+    <p>Random number: ${Math.random()}</p>
     <div class="buttons"></div>
     <script src="/client.js"></script>
   </body>
