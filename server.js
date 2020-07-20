@@ -1,10 +1,11 @@
 const express = require('express');
 const cookieParser = require('cookie-parser');
+const { URL } = require('url');
 const app = express();
 
 app.use(cookieParser());
 
-const renderIframe = (name, cookies) => `<iframe ${cookies.nameIframes || (name === 'iframe-1' && cookies.nameIframe1) ? `name="${name}"` : ''} ${cookies.idIframes ? `id="${name}"` : ''} class="${name}" src="page.html?${name}-start"></iframe>`;
+const renderIframe = (name, cookies) => `<iframe ${name === 'iframe-2' && cookies.sandboxIframe2 ? `sandbox` : ''} ${cookies.nameIframes || (name === 'iframe-1' && cookies.nameIframe1) ? `name="${name}"` : ''} ${cookies.idIframes ? `id="${name}"` : ''} class="${name}" src="page.html?${name}-start"></iframe>`;
 
 const renderIndexPage = ({
   cookies,
@@ -29,6 +30,19 @@ const renderIndexPage = ({
 </html>
 `;
 
+const renderIframePage = (content) => `<!DOCTYPE html>
+<html>
+  <head>
+    <title>Demo</title>
+    <meta name="viewport" content="width=device-width, minimum-scale=1">
+    <link rel="stylesheet" href="/all.css">
+  </head>
+  <body>
+    ${content}
+  </body>
+</html>
+`;
+
 app.use((req, res, next) => {
   res.set('Cache-Control', req.cookies.noStore ? 'no-store' : 'no-cache');
   next();
@@ -38,6 +52,11 @@ app.get("/", (req, res) => {
   res.send(renderIndexPage({
     cookies: req.cookies,
   }));
+});
+
+app.get("/page.html", (req, res) => {
+  const url = new URL(req.url, `https://${req.headers.host}`);
+  res.send(renderIframePage(url.search.slice(1)));
 });
 
 app.use(express.static('public'));
