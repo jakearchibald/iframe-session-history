@@ -10,6 +10,9 @@ iframe.src = `page.html?${addedBeforeLoadClass}-start`;
 if (cookies.nameIframes) {
   iframe.name = 'iframe-3';
 }
+if (cookies.idIframes) {
+  iframe.id = 'iframe-3';
+}
 iframes.append(iframe);
 
 document.querySelector('.random-client').append(Math.random().toString() + '.');
@@ -28,6 +31,9 @@ function iframeActions(className) {
       iframe.src = `page.html?${className}-start`;
       if (cookies.nameIframes) {
         iframe.name = className;
+      }
+      if (cookies.idIframes) {
+        iframe.id = className;
       }
       iframes.append(iframe);
     },
@@ -75,6 +81,9 @@ addButtons('Cookies', {
   'Set nameIframes'() {
     document.cookie = 'nameIframes=1';
   },
+  'Set idIframes'() {
+    document.cookie = 'idIframes=1';
+  },
   'Set noStore'() {
     document.cookie = 'noStore=1';
   },
@@ -83,6 +92,7 @@ addButtons('Cookies', {
   },
   'Unset all'() {
     document.cookie = 'nameIframes=';
+    document.cookie = 'idIframes=';
     document.cookie = 'suppressIframe1=';
     document.cookie = 'noStore=';
     document.cookie = 'setUnload=';

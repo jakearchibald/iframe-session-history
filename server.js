@@ -4,6 +4,8 @@ const app = express();
 
 app.use(cookieParser());
 
+const renderIframe = (name, cookies) => `<iframe ${cookies.nameIframes ? `name="${name}"` : ''} ${cookies.idIframes ? `id="${name}"` : ''} class="${name}" src="page.html?${name}-start"></iframe>`;
+
 const renderIndexPage = ({
   cookies,
 } = {}) => `<!DOCTYPE html>
@@ -15,8 +17,8 @@ const renderIndexPage = ({
   </head>
   <body>
     <div class="iframes">
-      ${cookies.suppressIframe1 ? '' : `<iframe ${cookies.nameIframes ? `name="iframe-1"` : ''} class="iframe-1" src="page.html?iframe-1-start"></iframe>`}
-      <iframe ${cookies.nameIframes ? `name="iframe-2"` : ''} class="iframe-2" src="page.html?iframe-2-start"></iframe>  
+      ${cookies.suppressIframe1 ? '' : renderIframe('iframe-1', cookies)}
+      ${renderIframe('iframe-2', cookies)}
     </div>
     <p><a href="page.html?one">Navigate to same origin page</a> - <a href="https://example.com/">Navigate to cross origin page</a></p>
     <p>Random server number: ${Math.random()}. Cookies: ${Object.entries(cookies).filter(([key, value]) => value).map(([key, value]) => key).join(', ')}</p>
