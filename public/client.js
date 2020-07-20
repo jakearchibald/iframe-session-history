@@ -81,6 +81,9 @@ addButtons('Cookies', {
   'Set nameIframes'() {
     document.cookie = 'nameIframes=1';
   },
+  'Set nameIframe1'() {
+    document.cookie = 'nameIframe1=1';
+  },
   'Set idIframes'() {
     document.cookie = 'idIframes=1';
   },
@@ -92,6 +95,7 @@ addButtons('Cookies', {
   },
   'Unset all'() {
     document.cookie = 'nameIframes=';
+    document.cookie = 'nameIframe1=';
     document.cookie = 'idIframes=';
     document.cookie = 'suppressIframe1=';
     document.cookie = 'noStore=';

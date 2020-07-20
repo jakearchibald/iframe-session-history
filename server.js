@@ -4,7 +4,7 @@ const app = express();
 
 app.use(cookieParser());
 
-const renderIframe = (name, cookies) => `<iframe ${cookies.nameIframes ? `name="${name}"` : ''} ${cookies.idIframes ? `id="${name}"` : ''} class="${name}" src="page.html?${name}-start"></iframe>`;
+const renderIframe = (name, cookies) => `<iframe ${cookies.nameIframes || (name === 'iframe-1' && cookies.nameIframe1) ? `name="${name}"` : ''} ${cookies.idIframes ? `id="${name}"` : ''} class="${name}" src="page.html?${name}-start"></iframe>`;
 
 const renderIndexPage = ({
   cookies,
