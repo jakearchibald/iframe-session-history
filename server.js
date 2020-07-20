@@ -29,7 +29,7 @@ const renderIndexPage = ({
 `;
 
 app.use((req, res, next) => {
-  res.set('Cache-Control', 'no-cache');
+  res.set('Cache-Control', req.cookies.noStore ? 'no-store' : 'no-cache');
   next();
 });
 

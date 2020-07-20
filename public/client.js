@@ -72,17 +72,15 @@ addButtons('Cookies', {
   'Set suppressIframe1'() {
     document.cookie = 'suppressIframe1=1';
   },
-  'Unset suppressIframe1'() {
-    document.cookie = 'suppressIframe1=';
-  },
   'Set nameIframes'() {
     document.cookie = 'nameIframes=1';
   },
-  'Unset nameIframes'() {
-    document.cookie = 'nameIframes=';
+  'Set noStore'() {
+    document.cookie = 'noStore=1';
   },
   'Unset all'() {
     document.cookie = 'nameIframes=';
     document.cookie = 'suppressIframe1=';
+    document.cookie = 'noStore=';
   }
 }, 5);
