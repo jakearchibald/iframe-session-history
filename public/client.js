@@ -78,9 +78,17 @@ addButtons('Cookies', {
   'Set noStore'() {
     document.cookie = 'noStore=1';
   },
+  'Set setUnload'() {
+    document.cookie = 'setUnload=1';
+  },
   'Unset all'() {
     document.cookie = 'nameIframes=';
     document.cookie = 'suppressIframe1=';
     document.cookie = 'noStore=';
+    document.cookie = 'setUnload=';
   }
 }, 5);
+
+if (cookies.setUnload) {
+  window.onunload = () => console.log('unload');
+}

@@ -5,9 +5,7 @@ const app = express();
 app.use(cookieParser());
 
 const renderIndexPage = ({
-  suppressIframe1,
-  nameIframes,
-  noStore,
+  cookies,
 } = {}) => `<!DOCTYPE html>
 <html>
   <head>
@@ -17,11 +15,11 @@ const renderIndexPage = ({
   </head>
   <body>
     <div class="iframes">
-      ${suppressIframe1 ? '' : `<iframe ${nameIframes ? `name="iframe-1"` : ''} class="iframe-1" src="page.html?iframe-1-start"></iframe>`}
-      <iframe ${nameIframes ? `name="iframe-2"` : ''} class="iframe-2" src="page.html?iframe-2-start"></iframe>  
+      ${cookies.suppressIframe1 ? '' : `<iframe ${cookies.nameIframes ? `name="iframe-1"` : ''} class="iframe-1" src="page.html?iframe-1-start"></iframe>`}
+      <iframe ${cookies.nameIframes ? `name="iframe-2"` : ''} class="iframe-2" src="page.html?iframe-2-start"></iframe>  
     </div>
     <p><a href="page.html?one">Navigate to same origin page</a> - <a href="https://example.com/">Navigate to cross origin page</a></p>
-    <p>Random server number: ${Math.random()}. suppressIframe1: ${suppressIframe1}, nameIframes: ${nameIframes}, noStore: ${noStore}</p>
+    <p>Random server number: ${Math.random()}. Cookies: ${Object.entries(cookies).filter(([key, value]) => value).map(([key, value]) => `${key}: ${value ? 'set'}`).join(', ')}</p>
     <p class="random-client">Random client number: </p>
     <div class="buttons"></div>
     <script src="/client.js"></script>
@@ -36,9 +34,7 @@ app.use((req, res, next) => {
 
 app.get("/", (req, res) => {
   res.send(renderIndexPage({
-    suppressIframe1: !!req.cookies.suppressIframe1,
-    nameIframes: !!req.cookies.nameIframes,
-    noStore: !!req.cookies.noStore,
+    cookies: req.cookies,
   }));
 });
 
