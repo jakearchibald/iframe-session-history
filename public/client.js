@@ -107,6 +107,10 @@ addButtons('Cookies', {
   }
 }, 5);
 
+document.querySelector('.push-state').onclick = () => {
+  history.pushState({ foo: Math.random() }, 'Whatever');
+};
+
 if (cookies.setUnload) {
   window.onunload = () => console.log('unload');
 }

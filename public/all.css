@@ -9,7 +9,7 @@ iframe {
   grid-auto-flow: dense;
   gap: 20px;
 }
-button {
+.buttons button {
   font-size: 15px;
   padding: 9px;
 }
