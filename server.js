@@ -21,7 +21,14 @@ const renderIndexPage = ({
       ${cookies.suppressIframe1 ? '' : renderIframe('iframe-1', cookies)}
       <span>${renderIframe('iframe-2', cookies)}</span>
     </div>
-    <p><a href="page.html?one">Navigate to same origin page</a> - <a href="https://example.com/">Navigate to cross origin page</a> - <a href="#foo">Navigate to hash</a> - <button class="push-state">Random pushState</button> - <a href="page.html?one" target="foo">Navigate "foo" target to one</a> - <a href="page.html?two" target="foo">Navigate "foo" target to two</a></p>
+    <p>
+      <a href="page.html?one">Navigate to same origin page</a> -
+      <a href="https://example.com/">Navigate to cross origin page</a> -
+      <a href="#foo">Navigate to hash</a> -
+      <button class="push-state">Random pushState</button> -
+      <a href="page.html?one" target="foo">Navigate "foo" target to one</a> -
+      <a href="page.html?two" target="foo">Navigate "foo" target to two</a>
+    </p>
     <p>Random server number: ${Math.random()}. Cookies: ${Object.entries(cookies).filter(([key, value]) => value).map(([key, value]) => key).join(', ')}</p>
     <p class="random-client">Random client number: </p>
     <div class="buttons"></div>
@@ -49,14 +56,18 @@ app.use((req, res, next) => {
 });
 
 app.get("/", (req, res) => {
-  res.send(renderIndexPage({
-    cookies: req.cookies,
-  }));
+  setTimeout(() => {
+    res.send(renderIndexPage({
+      cookies: req.cookies,
+    }));
+  }, req.cookies.slow ? 3000 : 0);
 });
 
 app.get("/page.html", (req, res) => {
-  const url = new URL(req.url, `https://${req.headers.host}`);
-  res.send(renderIframePage(url.search.slice(1)));
+  setTimeout(() => {
+    const url = new URL(req.url, `https://${req.headers.host}`);
+    res.send(renderIframePage(url.search.slice(1)));
+  }, req.cookies.slow ? 3000 : 0);
 });
 
 app.use(express.static('public'));

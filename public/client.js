@@ -96,6 +96,9 @@ addButtons('Cookies', {
   'Set setUnload'() {
     document.cookie = 'setUnload=1';
   },
+  'Set slow'() {
+    document.cookie = 'slow=1';
+  },
   'Unset all'() {
     document.cookie = 'nameIframes=';
     document.cookie = 'nameIframe1=';
@@ -104,6 +107,7 @@ addButtons('Cookies', {
     document.cookie = 'suppressIframe1=';
     document.cookie = 'noStore=';
     document.cookie = 'setUnload=';
+    document.cookie = 'slow=';
   }
 }, 5);
 
