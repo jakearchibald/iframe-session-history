@@ -73,7 +73,23 @@ addButtons('iframe-1', iframeActions('iframe-1'), 1);
 addButtons('iframe-2', iframeActions('iframe-2'), 2);
 addButtons('iframe-3', iframeActions(addedBeforeLoadClass), 3);
 addButtons('iframe-4', iframeActions('iframe-4'), 4);
-//addButtons(iframeActions('iframe-5'), 5);
+addButtons('Multi', {
+  [`Navigate all to 'one'`]() {
+    for (const iframe of document.querySelectorAll('iframe')) {
+      iframe.src = `page.html?one`;
+    }
+  },
+  [`Navigate all to 'two'`]() {
+    for (const iframe of document.querySelectorAll('iframe')) {
+      iframe.src = `page.html?two`;
+    }
+  },
+  [`Navigate all to '#foo'`]() {
+    for (const iframe of document.querySelectorAll('iframe')) {
+      iframe.src = new URL('#foo', iframe.src);
+    }
+  },
+}, 5)
 addButtons('Cookies', {
   'Set suppressIframe1'() {
     document.cookie = 'suppressIframe1=1';
@@ -109,7 +125,7 @@ addButtons('Cookies', {
     document.cookie = 'setUnload=';
     document.cookie = 'slow=';
   }
-}, 5);
+}, 6);
 
 document.querySelector('.push-state').onclick = () => {
   history.pushState({ foo: Math.random() }, 'Whatever');
