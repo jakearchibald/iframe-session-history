@@ -46,6 +46,14 @@ const renderIframePage = (content) => `<!DOCTYPE html>
   </head>
   <body>
     ${content}
+    <script>
+      self.addUnloadPrompt = () => {
+        self.addEventListener('beforeunload', (event) => {
+          event.preventDefault();
+          event.returnValue = '';
+        });
+      };
+    </script>
   </body>
 </html>
 `;
