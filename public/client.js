@@ -136,6 +136,7 @@ document.querySelector('.push-state').onclick = () => {
 
 document.querySelector('.unload-prompt').onclick = () => {
   addEventListener('beforeunload', (event) => {
+    console.log('beforeunload');
     event.preventDefault();
     event.returnValue = '';
   });
