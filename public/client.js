@@ -134,6 +134,13 @@ document.querySelector('.push-state').onclick = () => {
   history.pushState({ foo: Math.random() }, 'Whatever');
 };
 
+document.querySelector('.unload-prompt').onclick = () => {
+  addEventListener('beforeunload', (event) => {
+    event.preventDefault();
+    event.returnValue = '';
+  });
+};
+
 if (cookies.setUnload) {
   window.onunload = () => console.log('unload');
 }

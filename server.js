@@ -26,6 +26,7 @@ const renderIndexPage = ({
       <a href="https://example.com/">Navigate to cross origin page</a> -
       <a href="#foo">Navigate to hash</a> -
       <button class="push-state">Random pushState</button> -
+      <button class="unload-prompt">Add unload prompt</button> -
       <a href="page.html?one" target="foo">Navigate "foo" target to one</a> -
       <a href="page.html?two" target="foo">Navigate "foo" target to two</a>
     </p>
@@ -48,7 +49,7 @@ const renderIframePage = (content) => `<!DOCTYPE html>
     ${content}
     <script>
       self.addUnloadPrompt = () => {
-        self.addEventListener('beforeunload', (event) => {
+        addEventListener('beforeunload', (event) => {
           event.preventDefault();
           event.returnValue = '';
         });
