@@ -7,7 +7,11 @@ app.use(cookieParser());
 
 const renderIframe = (name, cookies) => `
   <iframe
-    ${name === 'iframe-2' && cookies.sandboxIframe2 ? `sandbox` : ''} ${cookies.nameIframes || (name === 'iframe-1' && cookies.nameIframe1) ? `name="${name}"` : ''} ${cookies.idIframes ? `id="${name}"` : ''} class="${name}" src="page.html?${name}-start"></iframe>`;
+    ${name === 'iframe-2' && cookies.sandboxIframe2 ? `sandbox` : ''}
+    ${cookies.nameIframes || (name === 'iframe-1' && cookies.nameIframe1) ? `name="${name}"` : ''}
+    ${cookies.idIframes ? `id="${name}"` : ''}
+    class="${name}"
+    src="page.html?${name}-start"></iframe>`;
 
 const renderIndexPage = ({
   cookies,
@@ -62,6 +66,11 @@ const renderIframePage = (content) => `<!DOCTYPE html>
 </html>
 `;
 
+const triggerDownload = (res) => {
+  res.set('Content-Disposition', `attachment; filename="test.txt"`);
+  res.set('Content-Type', 'text/plain');
+};
+
 app.use((req, res, next) => {
   res.set('Cache-Control', req.cookies.noStore ? 'no-store' : 'no-cache');
   next();
@@ -70,7 +79,9 @@ app.use((req, res, next) => {
 app.get("/", (req, res) => {
   setTimeout(() => {
     if (req.cookies.triggerDownloadTop) {
+      console.log(__dirname + '/test-file.txt');
       res.attachment(__dirname + '/test-file.txt');
+      console.log('done');
       return;
     }
     
