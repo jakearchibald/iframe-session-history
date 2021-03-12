@@ -5,7 +5,9 @@ const app = express();
 
 app.use(cookieParser());
 
-const renderIframe = (name, cookies) => `<iframe ${name === 'iframe-2' && cookies.sandboxIframe2 ? `sandbox` : ''} ${cookies.nameIframes || (name === 'iframe-1' && cookies.nameIframe1) ? `name="${name}"` : ''} ${cookies.idIframes ? `id="${name}"` : ''} class="${name}" src="page.html?${name}-start"></iframe>`;
+const renderIframe = (name, cookies) => `
+  <iframe
+    ${name === 'iframe-2' && cookies.sandboxIframe2 ? `sandbox` : ''} ${cookies.nameIframes || (name === 'iframe-1' && cookies.nameIframe1) ? `name="${name}"` : ''} ${cookies.idIframes ? `id="${name}"` : ''} class="${name}" src="page.html?${name}-start"></iframe>`;
 
 const renderIndexPage = ({
   cookies,
@@ -67,6 +69,11 @@ app.use((req, res, next) => {
 
 app.get("/", (req, res) => {
   setTimeout(() => {
+    if (req.cookies.triggerDownloadTop) {
+      res.attachment(__dirname + '/test-file.txt');
+      return;
+    }
+    
     res.send(renderIndexPage({
       cookies: req.cookies,
     }));
@@ -77,7 +84,10 @@ app.get("/page.html", (req, res) => {
   setTimeout(() => {
     const url = new URL(req.url, `https://${req.headers.host}`);
     const query = url.search.slice(1);
-    
+    if (req.cookies.triggerDownload && query.endsWith('-start')) {
+      res.attachment(__dirname + '/test-file.txt');
+      return;
+    }
     res.send(renderIframePage(url.search.slice(1)));
   }, req.cookies.slow ? 3000 : 0);
 });
