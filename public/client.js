@@ -93,6 +93,11 @@ addButtons('Multi', {
     }
   },
 }, 5)
+
+const cookies = [
+  ['suppressIframe1', ``]
+];
+
 addButtons('Cookies', {
   'Set suppressIframe1'() {
     document.cookie = 'suppressIframe1=1';
@@ -117,6 +122,9 @@ addButtons('Cookies', {
   },
   'Set slow'() {
     document.cookie = 'slow=1';
+  },
+  'Set iframe'() {
+    
   },
   'Unset all'() {
     document.cookie = 'nameIframes=';
