@@ -94,47 +94,25 @@ addButtons('Multi', {
   },
 }, 5)
 
-const cookies = [
-  ['suppressIframe1', ``]
+const cookieButtons = [
+  ['suppressIframe1', `Don't serve iframe1`],
+  ['nameIframes', `Give iframes name attr`],
+  ['nameIframe1', `Give iframe1 name attr`],
+  ['sandboxIframe2', `Give iframe2 sandbox attr`],
+  ['idIframes', `Give iframes id attr`],
+  ['noStore', `Give all responses noStore`],
+  ['slow', `Slow all responses`],
+  ['triggerDownload', `Make iframe initial response trigger download`],
 ];
 
 addButtons('Cookies', {
-  'Set suppressIframe1'() {
-    document.cookie = 'suppressIframe1=1';
-  },
-  'Set nameIframes'() {
-    document.cookie = 'nameIframes=1';
-  },
-  'Set nameIframe1'() {
-    document.cookie = 'nameIframe1=1';
-  },
-  'Set sandboxIframe2'() {
-    document.cookie = 'sandboxIframe2=1';
-  },
-  'Set idIframes'() {
-    document.cookie = 'idIframes=1';
-  },
-  'Set noStore'() {
-    document.cookie = 'noStore=1';
-  },
-  'Set setUnload'() {
-    document.cookie = 'setUnload=1';
-  },
-  'Set slow'() {
-    document.cookie = 'slow=1';
-  },
-  'Set iframe'() {
-    
-  },
+  ...Object.fromEntries(
+    cookieButtons.map(([cookieName, title]) => [`Set cookie: ${title}`, () => document.cookie = `${cookieName}=1`])
+  ),
   'Unset all'() {
-    document.cookie = 'nameIframes=';
-    document.cookie = 'nameIframe1=';
-    document.cookie = 'sandboxIframe2=';
-    document.cookie = 'idIframes=';
-    document.cookie = 'suppressIframe1=';
-    document.cookie = 'noStore=';
-    document.cookie = 'setUnload=';
-    document.cookie = 'slow=';
+    for (const [cookieName] of cookieButtons) {
+      document.cookie = `${cookieName}=`;
+    }
   }
 }, 6);
 
@@ -149,7 +127,3 @@ document.querySelector('.unload-prompt').onclick = () => {
     event.returnValue = '';
   });
 };
-
-if (cookies.setUnload) {
-  window.onunload = () => console.log('unload');
-}

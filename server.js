@@ -76,6 +76,8 @@ app.get("/", (req, res) => {
 app.get("/page.html", (req, res) => {
   setTimeout(() => {
     const url = new URL(req.url, `https://${req.headers.host}`);
+    const query = url.search.slice(1);
+    
     res.send(renderIframePage(url.search.slice(1)));
   }, req.cookies.slow ? 3000 : 0);
 });
