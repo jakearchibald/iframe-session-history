@@ -69,6 +69,7 @@ const renderIframePage = (content) => `<!DOCTYPE html>
 const triggerDownload = (res) => {
   res.set('Content-Disposition', `attachment; filename="test.txt"`);
   res.set('Content-Type', 'text/plain');
+  res.send('This is some content. ENJOY!');
 };
 
 app.use((req, res, next) => {
@@ -79,9 +80,7 @@ app.use((req, res, next) => {
 app.get("/", (req, res) => {
   setTimeout(() => {
     if (req.cookies.triggerDownloadTop) {
-      console.log(__dirname + '/test-file.txt');
-      res.attachment(__dirname + '/test-file.txt');
-      console.log('done');
+      triggerDownload(res);
       return;
     }
     
@@ -96,7 +95,7 @@ app.get("/page.html", (req, res) => {
     const url = new URL(req.url, `https://${req.headers.host}`);
     const query = url.search.slice(1);
     if (req.cookies.triggerDownload && query.endsWith('-start')) {
-      res.attachment(__dirname + '/test-file.txt');
+      triggerDownload(res);
       return;
     }
     res.send(renderIframePage(url.search.slice(1)));
