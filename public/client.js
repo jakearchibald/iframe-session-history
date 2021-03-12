@@ -104,6 +104,8 @@ const cookieButtons = [
   ['slow', `Slow all responses`],
   ['triggerDownload', `Make iframe initial response trigger download`],
   ['triggerDownloadTop', `Make top-level page response trigger download`],
+  ['trigger204', `Make iframe initial response 204`],
+  ['trigger204Top', `Make top-level page response 204`]
 ];
 
 addButtons('Cookies', {

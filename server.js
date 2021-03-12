@@ -72,6 +72,10 @@ const triggerDownload = (res) => {
   res.send('This is some content. ENJOY!');
 };
 
+const respond204 = (res) => {
+  res.status(204).send();
+}
+
 app.use((req, res, next) => {
   res.set('Cache-Control', req.cookies.noStore ? 'no-store' : 'no-cache');
   next();
@@ -81,6 +85,11 @@ app.get("/", (req, res) => {
   setTimeout(() => {
     if (req.cookies.triggerDownloadTop) {
       triggerDownload(res);
+      return;
+    }
+    
+    if (req.cookies.trigger204Top) {
+      respond204(res);
       return;
     }
     
@@ -96,6 +105,10 @@ app.get("/page.html", (req, res) => {
     const query = url.search.slice(1);
     if (req.cookies.triggerDownload && query.endsWith('-start')) {
       triggerDownload(res);
+      return;
+    }
+    if (req.cookies.trigger204 && query.endsWith('-start')) {
+      respond204(res);
       return;
     }
     res.send(renderIframePage(url.search.slice(1)));
