@@ -61,11 +61,9 @@ const renderIframePage = (content) => `<!DOCTYPE html>
           event.returnValue = '';
         });
       };
-      self.addUnloadPrompt = () => {
-        addEventListener('beforeunload', (event) => {
-          console.log('beforeunload');
-          event.preventDefault();
-          event.returnValue = '';
+      self.addUnload = () => {
+        addEventListener('unload', (event) => {
+          console.log('unload');
         });
       };
     </script>

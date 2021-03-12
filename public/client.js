@@ -49,8 +49,11 @@ function iframeActions(className) {
     [`Navigate to example.com`]() {
       document.querySelector(`.${className}`).src = `https://example.com/`;
     },
-    [`Add unload prompt`]() {
+    [`Add beforeunload prompt`]() {
       document.querySelector(`.${className}`).contentWindow.addUnloadPrompt();
+    },
+    [`Add unload listener`]() {
+      document.querySelector(`.${className}`).contentWindow.addUnload();
     }
   }
 }
