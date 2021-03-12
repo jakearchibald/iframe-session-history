@@ -61,6 +61,13 @@ const renderIframePage = (content) => `<!DOCTYPE html>
           event.returnValue = '';
         });
       };
+      self.addUnloadPrompt = () => {
+        addEventListener('beforeunload', (event) => {
+          console.log('beforeunload');
+          event.preventDefault();
+          event.returnValue = '';
+        });
+      };
     </script>
   </body>
 </html>
@@ -111,7 +118,7 @@ app.get("/page.html", (req, res) => {
       respond204(res);
       return;
     }
-    res.send(renderIframePage(url.search.slice(1)));
+    res.send(renderIframePage(query));
   }, req.cookies.slow ? 3000 : 0);
 });
 
