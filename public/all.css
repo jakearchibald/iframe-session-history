@@ -17,3 +17,7 @@ iframe {
 form {
   display: inline;
 }
+
+.top-actions {
+  margin: 1em 0;
+}

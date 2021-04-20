@@ -27,7 +27,7 @@ const renderIndexPage = ({
       ${cookies.suppressIframe1 ? '' : renderIframe('iframe-1', cookies)}
       <span>${renderIframe('iframe-2', cookies)}</span>
     </div>
-    <div>
+    <div class="top-actions">
       <a href="page.html?one">Navigate to same origin page</a> -
       <a href="https://example.com/">Navigate to cross origin page</a> -
       <a href="#foo">Navigate to hash</a> -
