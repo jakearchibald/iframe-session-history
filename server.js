@@ -109,7 +109,7 @@ app.get("/", (req, res) => {
   }, req.cookies.slow ? 3000 : 0);
 });
 
-app.get("/page.html", (req, res) => {
+function pageResponse(req, res, additionalContent = '') {
   setTimeout(() => {
     const url = new URL(req.url, `https://${req.headers.host}`);
     const query = url.search.slice(1);
@@ -121,9 +121,12 @@ app.get("/page.html", (req, res) => {
       respond204(res);
       return;
     }
-    res.send(renderIframePage(query));
+    res.send(renderIframePage(query + additionalContent));
   }, req.cookies.slow ? 3000 : 0);
-});
+}
+
+app.get("/page.html", (req, res) => pageResponse(req, res));
+app.post("/page.html", (req, res) => pageResponse(req, res, ' - POST'));
 
 app.use(express.static('public'));
 
