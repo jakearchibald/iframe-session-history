@@ -128,7 +128,7 @@ function pageResponse(req, res, additionalContent = '') {
 }
 
 app.get("/page.html", (req, res) => pageResponse(req, res));
-app.post("/page.html", (req, res) => pageResponse(req, res, ' - POST'));
+app.post("/page.html", (req, res) => pageResponse(req, res, ' - POST - <button onclick="location.reload()">reload</button>'));
 
 app.use(express.static('public'));
 
