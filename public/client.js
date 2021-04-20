@@ -19,6 +19,11 @@ document.querySelector('.random-client').append(Math.random().toString() + '.');
 
 
 const formNavigation = `
+  const form = document.createElement('form');
+  form.action = 'page.html?post';
+  form.method = 'POST';
+  document.body.append(form);
+  form.submit();
 `;
 
 function iframeActions(className) {
@@ -51,20 +56,7 @@ function iframeActions(className) {
       document.querySelector(`.${className}`).src = `page.html?two`;
     },
     [`Navigate POST`]() {
-      const iframe = document.querySelector(`.${className}`);
-      const oldName = iframe.name;
-      iframe.name = `tmp`;
-      const form = document.createElement('form');
-      form.target = iframe.name;
-      form.action = `page.html?post`;
-      form.method = 'POST';
-      document.body.append(form);
-      form.submit();
-      
-      setTimeout(() => {
-        //form.remove();
-        //iframe.name = oldName;  
-      }, 1000);
+      document.querySelector(`.${className}`).contentWindow.postMessage({ eval: formNavigation }, '*');
     },
     [`Navigate to example.com`]() {
       document.querySelector(`.${className}`).src = `https://example.com/`;

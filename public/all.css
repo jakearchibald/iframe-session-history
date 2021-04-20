@@ -13,3 +13,7 @@ iframe {
   font-size: 15px;
   padding: 9px;
 }
+
+form {
+  display: inline;
+}
