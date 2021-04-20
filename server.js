@@ -7,7 +7,7 @@ app.use(cookieParser());
 
 const renderIframe = (name, cookies) => `
   <iframe
-    ${name === 'iframe-2' && cookies.sandboxIframe2 ? `sandbox` : ''}
+    ${name === 'iframe-2' && cookies.sandboxIframe2 ? `sandbox="allow-scripts"` : ''}
     ${cookies.nameIframes || (name === 'iframe-1' && cookies.nameIframe1) ? `name="${name}"` : ''}
     ${cookies.idIframes ? `id="${name}"` : ''}
     class="${name}"
@@ -66,6 +66,11 @@ const renderIframePage = (content) => `<!DOCTYPE html>
           console.log('unload');
         });
       };
+      addEventListener('message', (event) => {
+        if (event.data.eval) {
+          eval(event.data.eval);
+        }
+      });
     </script>
   </body>
 </html>

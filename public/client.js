@@ -50,11 +50,14 @@ function iframeActions(className) {
       document.querySelector(`.${className}`).src = `https://example.com/`;
     },
     [`Add beforeunload prompt`]() {
-      document.querySelector(`.${className}`).contentWindow.addUnloadPrompt();
+      document.querySelector(`.${className}`).contentWindow.postMessage({ eval: 'addUnloadPrompt()' }, '*');
     },
     [`Add unload listener`]() {
-      document.querySelector(`.${className}`).contentWindow.addUnload();
-    }
+      document.querySelector(`.${className}`).contentWindow.postMessage({ eval: 'addUnload()' }, '*');
+    },
+    [`Call history.go(-2)`]() {
+      document.querySelector(`.${className}`).contentWindow.postMessage({ eval: 'history.go(-2)' }, '*');
+    },
   }
 }
 
