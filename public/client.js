@@ -148,3 +148,7 @@ document.querySelector('.unload-prompt').onclick = () => {
     event.returnValue = '';
   });
 };
+
+document.querySelector('.forward').onclick = () => {
+  history.forward();
+};

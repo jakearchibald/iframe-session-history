@@ -34,6 +34,7 @@ const renderIndexPage = ({
       <form action="page.html?one" method="POST"><button>Navigate to POST</button></form> -
       <button class="push-state">Random pushState</button> -
       <button class="unload-prompt">Add unload prompt</button> -
+      <button class="forward">history.forward()</button> -
       <a href="page.html?one" target="foo">Navigate "foo" target to one</a> -
       <a href="page.html?two" target="foo">Navigate "foo" target to two</a>
     </div>
