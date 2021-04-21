@@ -128,7 +128,7 @@ function pageResponse(req, res, additionalContent = '') {
 }
 
 app.get("/page.html", (req, res) => pageResponse(req, res));
-app.post("/page.html", (req, res) => pageResponse(req, res, ` - POST - <button onclick="location.reload()">reload</button> <button onclick="history.pushState({}, '', '/foo')">pushState</button> <a href="#foo">change hash</a>`));
+app.post("/page.html", (req, res) => pageResponse(req, res, ` - POST - <button onclick="location.reload()">reload</button> <button onclick="history.pushState({}, '', '/foo')">pushState</button> <button onclick="history.pushState({}, '', location.href)">pushState to same URL</button>  <a href="#foo">change hash</a>`));
 
 app.use(express.static('public'));
 
