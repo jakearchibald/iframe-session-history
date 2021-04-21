@@ -55,7 +55,7 @@ function iframeActions(className) {
     [`Navigate to 'two'`]() {
       document.querySelector(`.${className}`).src = `page.html?two`;
     },
-    [`Navigate POST`]() {
+    [`Navigate via POST`]() {
       document.querySelector(`.${className}`).contentWindow.postMessage({ eval: formNavigation }, '*');
     },
     [`Navigate to example.com`]() {

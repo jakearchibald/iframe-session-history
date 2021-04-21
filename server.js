@@ -31,7 +31,7 @@ const renderIndexPage = ({
       <a href="page.html?one">Navigate to same origin page</a> -
       <a href="https://example.com/">Navigate to cross origin page</a> -
       <a href="#foo">Navigate to hash</a> -
-      <form action="page.html?one" method="POST"><button>Navigate to POST</button></form> -
+      <form action="page.html?one" method="POST"><button>Navigate via POST</button></form> -
       <button class="push-state">Random pushState</button> -
       <button class="unload-prompt">Add unload prompt</button> -
       <button class="forward">history.forward()</button> -
@@ -128,7 +128,7 @@ function pageResponse(req, res, additionalContent = '') {
 }
 
 app.get("/page.html", (req, res) => pageResponse(req, res));
-app.post("/page.html", (req, res) => pageResponse(req, res, ' - POST - <button onclick="location.reload()">reload</button>'));
+app.post("/page.html", (req, res) => pageResponse(req, res, ` - POST - <button onclick="location.reload()">reload</button> <button onclick="history.pushState({}, '', '/foo')">pushState</button>`));
 
 app.use(express.static('public'));
 
