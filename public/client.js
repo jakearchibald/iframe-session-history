@@ -118,7 +118,7 @@ const cookieButtons = [
   ['nameIframe1', `Give iframe1 name attr`],
   ['sandboxIframe2', `Give iframe2 sandbox attr`],
   ['idIframes', `Give iframes id attr`],
-  ['noStore', `Give all responses noStore`],
+  ['noStore', `Give all responses no-store`],
   ['slow', `Slow all responses`],
   ['triggerDownload', `Make iframe initial response trigger download`],
   ['triggerDownloadTop', `Make top-level page response trigger download`],
