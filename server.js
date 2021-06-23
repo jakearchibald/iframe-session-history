@@ -29,6 +29,7 @@ const renderIndexPage = ({
     </div>
     <div class="top-actions">
       <a href="page.html?one">Navigate to same origin page</a> -
+      <a href="javascript:Math.random() + '!'">Navigate to JavaScript URL</a> -
       <a href="https://example.com/">Navigate to cross origin page</a> -
       <a href="#foo">Navigate to hash</a> -
       <form action="page.html?one" method="POST"><button>Navigate via POST</button></form> -
