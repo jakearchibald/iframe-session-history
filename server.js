@@ -137,6 +137,7 @@ app.post("/page.html", (req, res) => pageResponse(req, res, `
   <button onclick="history.pushState({}, '', location.href)">pushState to same URL</button>
   <a href="#foo">change hash</a>
   <button onclick="document.open()">document.open()</button>
+  <a href="javascript:'hello'">javascript:'hello'</a>
 `));
 
 app.use(express.static('public'));
