@@ -61,6 +61,9 @@ function iframeActions(className) {
     [`Navigate to example.com`]() {
       document.querySelector(`.${className}`).src = `https://example.com/`;
     },
+    [`Navigate to javascript:'hello'`]() {
+      document.querySelector(`.${className}`).src = `javascript:'hello'`;
+    },
     [`Add beforeunload prompt`]() {
       document.querySelector(`.${className}`).contentWindow.postMessage({ eval: 'addUnloadPrompt()' }, '*');
     },
