@@ -55,6 +55,12 @@ function iframeActions(className) {
     [`Navigate to 'two'`]() {
       document.querySelector(`.${className}`).src = `page.html?two`;
     },
+    [`Navigate to 'one' via location object`]() {
+      document.querySelector(`.${className}`).contentWindow.location.href = `page.html?one`;
+    },
+    [`Navigate to 'two' via location object`]() {
+      document.querySelector(`.${className}`).contentWindow.location.href = `page.html?two`;
+    },
     [`Navigate via POST`]() {
       document.querySelector(`.${className}`).contentWindow.postMessage({ eval: formNavigation }, '*');
     },
@@ -63,6 +69,9 @@ function iframeActions(className) {
     },
     [`Navigate to javascript:'hello'`]() {
       document.querySelector(`.${className}`).src = `javascript:'hello'`;
+    },
+    [`Set srcdoc to Math.random()`]() {
+      document.querySelector(`.${className}`).srcdoc = Math.random();
     },
     [`Add beforeunload prompt`]() {
       document.querySelector(`.${className}`).contentWindow.postMessage({ eval: 'addUnloadPrompt()' }, '*');
