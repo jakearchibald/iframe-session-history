@@ -7,7 +7,7 @@ app.use(cookieParser());
 
 const renderIframe = (name, cookies) => `
   <iframe
-    ${name === 'iframe-2' && cookies.sandboxIframe2 ? `sandbox="allow-scripts"` : ''}
+    ${name === 'iframe-2' && cookies.sandboxIframe2 ? `sandbox` : ''}
     ${cookies.nameIframes || (name === 'iframe-1' && cookies.nameIframe1) ? `name="${name}"` : ''}
     ${cookies.idIframes ? `id="${name}"` : ''}
     class="${name}"
@@ -57,6 +57,7 @@ const renderIframePage = (content) => `<!DOCTYPE html>
   <body>
     ${content}
     <script>
+      document.body.append('(script allowed)');
       self.addUnloadPrompt = () => {
         addEventListener('beforeunload', (event) => {
           console.log('beforeunload');
