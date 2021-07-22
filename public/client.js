@@ -65,7 +65,9 @@ function iframeActions(className) {
       document.querySelector(`.${className}`).contentWindow.location.replace(`page.html?one`);
     },
     [`Replace to '#foo'`]() {
-      document.querySelector(`.${className}`).contentWindow.location.replace(`#foo`);
+      const url = new URL(document.querySelector(`.${className}`).contentWindow.location.href);
+      url.hash = 'foo';
+      document.querySelector(`.${className}`).contentWindow.location.replace(url.href);
     },
     [`Navigate via POST`]() {
       document.querySelector(`.${className}`).contentWindow.postMessage({ eval: formNavigation }, '*');
