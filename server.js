@@ -34,8 +34,11 @@ const renderIndexPage = ({
       <a href="#foo">Navigate to hash</a> -
       <form action="page.html?one" method="POST"><button>Navigate via POST</button></form> -
       <button class="push-state">Random pushState</button> -
+      <button class="replace-state">Random replaceState</button> -
       <button class="unload-prompt">Add unload prompt</button> -
       <button class="forward">history.forward()</button> -
+      <button onclick="location.replace('page.html?one')">Replace with same origin page</button> -
+      <button onclick="location.replace('#hash')">Replace with same document page</button> -
       <a href="page.html?one" target="foo">Navigate "foo" target to one</a> -
       <a href="page.html?two" target="foo">Navigate "foo" target to two</a>
     </div>

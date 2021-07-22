@@ -61,6 +61,12 @@ function iframeActions(className) {
     [`Navigate to 'two' via location object`]() {
       document.querySelector(`.${className}`).contentWindow.location.href = `page.html?two`;
     },
+    [`Replace to 'one'`]() {
+      document.querySelector(`.${className}`).contentWindow.location.replace(`page.html?one`);
+    },
+    [`Replace to '#foo'`]() {
+      document.querySelector(`.${className}`).contentWindow.location.replace(`#foo`);
+    },
     [`Navigate via POST`]() {
       document.querySelector(`.${className}`).contentWindow.postMessage({ eval: formNavigation }, '*');
     },
@@ -154,6 +160,10 @@ addButtons('Cookies', {
 
 document.querySelector('.push-state').onclick = () => {
   history.pushState({ foo: Math.random() }, 'Whatever');
+};
+
+document.querySelector('.replace-state').onclick = () => {
+  history.replaceState({ foo: Math.random() }, 'Whatever');
 };
 
 document.querySelector('.unload-prompt').onclick = () => {
