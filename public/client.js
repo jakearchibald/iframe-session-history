@@ -115,6 +115,9 @@ function iframeActions(className) {
     [`Add sandbox attr`]() {
       document.querySelector(`.${className}`).setAttribute('sandbox', '');
     },
+    [`Append 'hi'`]() {
+      document.querySelector(`.${className}`).contentDocument.body.append('hi');
+    },
   }
 }
 
