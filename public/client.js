@@ -72,7 +72,11 @@ function iframeActions(className) {
     [`Navigate via POST`]() {
       try {
         const doc = document.querySelector(`.${className}`).contentDocument;
-        
+        const form = document.createElement('form');
+        form.action = 'page.html?post';
+        form.method = 'POST';
+        doc.body.append(form);
+        form.submit();
       } catch (err) {
         document.querySelector(`.${className}`).contentWindow.postMessage({ eval: formNavigation }, '*');  
       }
