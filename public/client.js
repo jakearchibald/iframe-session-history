@@ -6,7 +6,7 @@ const iframes = document.querySelector('.iframes');
 const iframe = document.createElement('iframe');
 const addedBeforeLoadClass = 'iframe-3';
 iframe.className = 'iframe-3';
-iframe.src = `page.html?${addedBeforeLoadClass}-start`;
+iframe.src = cookies.blankIframes ? 'about:blank' : `page.html?${addedBeforeLoadClass}-start`;
 if (cookies.nameIframes) {
   iframe.name = 'iframe-3';
 }
@@ -70,7 +70,12 @@ function iframeActions(className) {
       document.querySelector(`.${className}`).contentWindow.location.replace(url.href);
     },
     [`Navigate via POST`]() {
-      document.querySelector(`.${className}`).contentWindow.postMessage({ eval: formNavigation }, '*');
+      try {
+        const doc = document.querySelector(`.${className}`).contentDocument;
+        
+      } catch (err) {
+        document.querySelector(`.${className}`).contentWindow.postMessage({ eval: formNavigation }, '*');  
+      }
     },
     [`Navigate to example.com`]() {
       document.querySelector(`.${className}`).src = `https://example.com/`;
@@ -141,6 +146,7 @@ const cookieButtons = [
   ['nameIframe1', `Give iframe1 name attr`],
   ['sandboxIframe2', `Give iframe2 sandbox attr`],
   ['idIframes', `Give iframes id attr`],
+  ['blankIframes', `Start iframes on about:blank`],
   ['noStore', `Give all responses no-store`],
   ['slow', `Slow all responses`],
   ['triggerDownload', `Make iframe initial response trigger download`],

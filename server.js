@@ -11,7 +11,7 @@ const renderIframe = (name, cookies) => `
     ${cookies.nameIframes || (name === 'iframe-1' && cookies.nameIframe1) ? `name="${name}"` : ''}
     ${cookies.idIframes ? `id="${name}"` : ''}
     class="${name}"
-    src="page.html?${name}-start"></iframe>`;
+    src="${cookies.blankIframes ? 'about:blank' : `page.html?${name}-start`}"></iframe>`;
 
 const renderIndexPage = ({
   cookies,
