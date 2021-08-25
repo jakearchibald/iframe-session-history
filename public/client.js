@@ -61,6 +61,16 @@ function iframeActions(className) {
     [`Navigate to 'two' via location object`]() {
       document.querySelector(`.${className}`).contentWindow.location.href = `page.html?two`;
     },
+    [`Navigate to '#foo'`]() {
+      const url = new URL(document.querySelector(`.${className}`).contentWindow.location.href);
+      url.hash = 'foo';
+      document.querySelector(`.${className}`).src = url.href;
+    },
+    [`Navigate to '#bar'`]() {
+      const url = new URL(document.querySelector(`.${className}`).contentWindow.location.href);
+      url.hash = 'bar';
+      document.querySelector(`.${className}`).src = url.href;
+    },
     [`Replace to 'one'`]() {
       document.querySelector(`.${className}`).contentWindow.location.replace(`page.html?one`);
     },
@@ -86,6 +96,9 @@ function iframeActions(className) {
     },
     [`Navigate to javascript:'hello'`]() {
       document.querySelector(`.${className}`).src = `javascript:'hello'`;
+    },
+    [`Navigate to about:blank`]() {
+      document.querySelector(`.${className}`).src = `about:blank`;
     },
     [`Set srcdoc to Math.random()`]() {
       document.querySelector(`.${className}`).srcdoc = Math.random();
