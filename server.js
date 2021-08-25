@@ -33,6 +33,8 @@ const renderIndexPage = ({
       <a href="https://example.com/">Navigate to cross origin page</a> -
       <a href="#foo">Navigate to hash</a> -
       <form action="page.html?one" method="POST"><button>Navigate via POST</button></form> -
+      <form action="/" method="POST"><button>Navigate via POST to /</button></form> -
+      <form action="/" method="GET"><button>Navigate via form GET to /</button></form> -
       <button class="push-state">Random pushState</button> -
       <button class="replace-state">Random replaceState</button> -
       <button class="unload-prompt">Add unload prompt</button> -
@@ -98,7 +100,7 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get("/", (req, res) => {
+app.all("/", (req, res) => {
   setTimeout(() => {
     if (req.cookies.triggerDownloadTop) {
       triggerDownload(res);
@@ -140,6 +142,8 @@ app.post("/page.html", (req, res) => pageResponse(req, res, `
   <button onclick="history.replaceState({}, '', '/foo')">replaceState</button>
   <button onclick="history.pushState({}, '', location.href)">pushState to same URL</button>
   <a href="#foo">change hash</a>
+  <a class="nav-to-current">navigate to current URL</a>
+  <script>document.querySelector('.nav-to-current').href = location.href;</script>
   <button onclick="document.open()">document.open()</button>
   <a href="javascript:'hello'">javascript:'hello'</a>
 `));
