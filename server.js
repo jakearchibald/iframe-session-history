@@ -97,6 +97,9 @@ const respond204 = (res) => {
 
 app.use((req, res, next) => {
   res.set('Cache-Control', req.cookies.noStore ? 'no-store' : 'no-cache');
+  if (req.cookies.sandboxScript) {
+    res.set('Content-Security-Policy', 'sandbox allow-scripts');
+  }
   next();
 });
 
