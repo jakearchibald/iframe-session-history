@@ -46,6 +46,7 @@ const renderIndexPage = ({
     </div>
     <p>Random server number: ${Math.random()}. Cookies: ${Object.entries(cookies).filter(([key, value]) => value).map(([key, value]) => key).join(', ')}</p>
     <p class="random-client">Random client number: </p>
+    <p class="origin-client">Client origin: </p>
     <div class="buttons"></div>
     <script src="/client.js"></script>
   </body>

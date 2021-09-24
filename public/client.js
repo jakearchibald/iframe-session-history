@@ -1,7 +1,13 @@
-const cookies = document.cookie ? Object.fromEntries(document.cookie.split(/; */).map(c => {
-  const [ key, ...v ] = c.split('=');
-  return [ key, decodeURIComponent(v.join('=')) ];
-})) : {};
+const cookies = (() => {
+  try {
+    return document.cookie ? Object.fromEntries(document.cookie.split(/; */).map(c => {
+      const [ key, ...v ] = c.split('=');
+      return [ key, decodeURIComponent(v.join('=')) ];
+    })) : {}
+  } catch (err) {
+    return {};
+  }
+})();
 const iframes = document.querySelector('.iframes');
 const iframe = document.createElement('iframe');
 const addedBeforeLoadClass = 'iframe-3';
@@ -16,6 +22,7 @@ if (cookies.idIframes) {
 iframes.append(iframe);
 
 document.querySelector('.random-client').append(Math.random().toString() + '.');
+document.querySelector('.origin-client').append(origin + '.');
 
 
 const formNavigation = `
