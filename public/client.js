@@ -172,6 +172,7 @@ const cookieButtons = [
   ['nameIframes', `Give iframes name attr`],
   ['nameIframe1', `Give iframe1 name attr`],
   ['sandboxIframe2', `Give iframe2 sandbox attr`],
+  ['exampleIframe2', `Start iframe2 on example.com`],
   ['idIframes', `Give iframes id attr`],
   ['blankIframes', `Start iframes on about:blank`],
   ['noStore', `Give all responses no-store`],
