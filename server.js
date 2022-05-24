@@ -127,7 +127,7 @@ function pageResponse(req, res, additionalContent = '') {
     res.status(200).set('Content-Type', 'text/html');
     
     if (req.cookies.slowAfterHeaders) {
-      res.write('');
+      res.write(' ');
     }
     
     setTimeout(() => {
