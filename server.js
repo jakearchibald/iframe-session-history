@@ -124,17 +124,28 @@ app.all("/", (req, res) => {
 
 function pageResponse(req, res, additionalContent = '') {
   setTimeout(() => {
-    const url = new URL(req.url, `https://${req.headers.host}`);
-    const query = url.search.slice(1);
-    if (req.cookies.triggerDownload && query.endsWith('-start')) {
-      triggerDownload(res);
-      return;
+    res.status(200).set('Content-Type', 'text/html');
+    
+    if (req.cookies.slowAfterHeaders) {
+      res.write('');
     }
-    if (req.cookies.trigger204 && query.endsWith('-start')) {
-      respond204(res);
-      return;
-    }
-    res.send(renderIframePage(query + additionalContent));
+    
+    setTimeout(() => {
+      const url = new URL(req.url, `https://${req.headers.host}`);
+      const query = url.search.slice(1);
+      if (req.cookies.triggerDownload && query.endsWith('-start')) {
+        triggerDownload(res);
+        return;
+      }
+      if (req.cookies.trigger204 && query.endsWith('-start')) {
+        respond204(res);
+        return;
+      }
+      res.write(renderIframePage(query + additionalContent));
+      res.end();
+    }, req.cookies.slowAfterHeaders ? 3000 : 0);
+    
+    
   }, req.cookies.slow ? 3000 : 0);
 }
 

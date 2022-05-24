@@ -177,6 +177,7 @@ const cookieButtons = [
   ['blankIframes', `Start iframes on about:blank`],
   ['noStore', `Give all responses no-store`],
   ['slow', `Slow all responses`],
+  ['slowAfterHeaders', `Slow all responses after headers`],
   ['triggerDownload', `Make iframe initial response trigger download`],
   ['triggerDownloadTop', `Make top-level page response trigger download`],
   ['trigger204', `Make iframe initial response 204`],
