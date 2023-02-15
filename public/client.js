@@ -119,6 +119,9 @@ function iframeActions(className) {
     [`Call history.go(-2)`]() {
       document.querySelector(`.${className}`).contentWindow.postMessage({ eval: 'history.go(-2)' }, '*');
     },
+    [`Call location.reload()`]() {
+      document.querySelector(`.${className}`).contentWindow.postMessage({ eval: 'location.reload()' }, '*');
+    },
     [`Add sandbox attr`]() {
       document.querySelector(`.${className}`).setAttribute('sandbox', '');
     },
